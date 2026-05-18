@@ -1,0 +1,54 @@
+# DisciplineOS packaging — secrets stay OUT of CI unless you intentionally wire signing env vars.
+appId: com.disciplineos.app
+productName: DisciplineOS
+asar: true
+
+# Native bindings must stay extractable alongside the main bundle — better-sqlite ships a .node binary.
+asarUnpack:
+  - "**/better_sqlite3.node"
+
+files:
+  - dist-electron/**/*
+  - dist/**/*
+  - "!**/*.map"
+
+directories:
+  output: release/${version}
+
+linux:
+  target:
+    - deb
+    - AppImage
+  category: Utility
+
+mac:
+  target:
+    - dmg
+    - zip
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  artifactName: ${productName}_${version}.${ext}
+
+  # TODO: Signing / notarization — provide CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID,
+  # APPLE_APP_SPECIFIC_PASSWORD (and TEAM_ID after Apple changes), NOTARIZATION
+  # via electron-notarize in post-pack script if required by your Org policy.
+
+win:
+  artifactName: ${productName}_${version}.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+  # TODO: Authenticode — set CSC_LINK + CSC_KEY_PASSWORD (EV cert PKCS#12) for release builds.
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+
+publish:
+  provider: generic
+  channel: latest
+  url: ""
