@@ -48,7 +48,7 @@
     "@tanstack/react-router": "^1.120.17",
     "@tanstack/react-virtual": "^3.13.8",
     "auto-launch": "^5.0.6",
-    "better-sqlite3": "^11.10.0",
+    "better-sqlite3": "^12.10.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
